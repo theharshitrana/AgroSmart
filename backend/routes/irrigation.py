@@ -67,3 +67,14 @@ def irrigation():
             "success": False,
             "error": "Numeric fields contain invalid values"
         }), 400
+
+@irrigation_bp.route("/api/irrigation/network", methods=["POST"])
+def irrigation_network():
+    from services.irrigation_network import plan_network
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error":"JSON object required"}), 400
+    try:
+        return jsonify(plan_network(data.get("nodes"), data.get("edges")))
+    except ValueError as exc:
+        return jsonify({"error":str(exc)}), 400
