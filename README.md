@@ -613,3 +613,18 @@ Current implementation includes:
 * ✅ REST APIs
 * ✅ Responsive Web Interface
 * ✅ Agricultural Disclaimer
+
+## Optional Streamlit analytics dashboard
+
+The existing React application remains the main interface. An additional Streamlit dashboard provides the same seven-parameter crop prediction via Flask, session prediction charts and CSV export, plus an editable irrigation network planner comparing Prim's and Kruskal's minimum spanning tree algorithms.
+
+With the Flask backend running, from the repository root:
+
+```bash
+python -m pip install -r requirements-streamlit.txt
+python -m streamlit run streamlit_app.py
+```
+
+The default backend URL is http://127.0.0.1:5000; set AGROSMART_API_URL to override it. Dashboard history is session-local. The network algorithms minimize supplied edge costs/lengths, not measured water consumption or hydraulic constraints.
+
+Network API: POST /api/irrigation/network with JSON nodes (unique names) and edges (from, to, weight). Both algorithms return selected edges and total weight.
